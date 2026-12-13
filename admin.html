@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KoperasiKu - Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon">K</div>
+            <span>KoperasiKu</span>
+        </div>
+
+        <div class="admin-profile">
+            <div class="avatar">A</div>
+            <div>
+                <strong>Admin Koperasi</strong>
+                <small>Administrator</small>
+            </div>
+        </div>
+
+        <div class="menu-label">MENU UTAMA</div>
+
+        <nav class="menu">
+            <button class="menu-item active" onclick="showPage('dashboard',this)">
+                <span>▦</span> Dashboard
+            </button>
+
+            <button class="menu-item" onclick="showPage('produk',this)">
+                <span>▣</span> Produk & Inventori
+            </button>
+
+            <button class="menu-item" onclick="showPage('pesanan',this)">
+                <span>🛒</span> Transaksi & Pesanan
+            </button>
+
+            <button class="menu-item" onclick="showPage('pelanggan',this)">
+                <span>♙</span> Pelanggan
+            </button>
+
+            <button class="menu-item" onclick="showPage('laporan',this)">
+                <span>▤</span> Laporan & Pembukuan
+            </button>
+        </nav>
+
+        <div class="menu-label setting-label">PENGATURAN</div>
+
+        <nav class="menu">
+            <button class="menu-item" onclick="showPage('pengaturan',this)">
+                <span>⚙</span> Pengaturan
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>© 2026 KoperasiKu</span>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="text" id="globalSearch"
+                    placeholder="Cari produk atau pesanan..."
+                    oninput="globalSearch(this.value)">
+            </div>
+
+            <div class="top-actions">
+                <span class="notification">♧</span>
+                <div class="top-avatar">A</div>
+                <span class="admin-name">Admin</span>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+            <div class="page-heading">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Selamat datang di halaman pengelolaan KoperasiKu.</p>
+                </div>
+                <span class="date-label" id="today"></span>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-icon blue">▣</div>
+                    <div>
+                        <p>Total Produk</p>
+                        <h2 id="statProducts">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">🛒</div>
+                    <div>
+                        <p>Total Pesanan</p>
+                        <h2 id="statOrders">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">♙</div>
+                    <div>
+                        <p>Total Pelanggan</p>
+                        <h2 id="statCustomers">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">Rp</div>
+                    <div>
+                        <p>Total Penjualan</p>
+                        <h2 id="statRevenue">Rp0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="card-heading">
+                    <div>
+                        <h3>Pesanan Terbaru</h3>
+                        <p>Daftar transaksi yang masuk.</p>
+                    </div>
+                    <button class="primary-btn"
+                        onclick="showPage('pesanan')">
+                        Lihat Semua
+                    </button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID Pesanan</th>
+                                <th>Nama Pelanggan</th>
+                                <th>Jumlah Barang</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentOrders"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUK -->
+        <section class="page" id="produk">
+            <div class="page-heading">
+                <div>
+                    <h1>Produk & Inventori</h1>
+                    <p>Kelola daftar barang dan harga koperasi.</p>
+                </div>
+                <button class="primary-btn" onclick="openProductForm()">
+                    + Tambah Produk
+                </button>
+            </div>
+
+            <div class="content-card">
+                <div class="card-heading">
+                    <h3>Daftar Produk</h3>
+                    <input class="table-search" id="productSearch"
+                        placeholder="Cari produk..."
+                        oninput="renderProducts()">
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Kode</th>
+                                <th>Nama Produk</th>
+                                <th>Harga</th>
+                                <th>Stok</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- PESANAN -->
+        <section class="page" id="pesanan">
+            <div class="page-heading">
+                <div>
+                    <h1>Transaksi & Pesanan</h1>
+                    <p>Kelola pesanan yang dibuat pelanggan.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="card-heading">
+                    <h3>Daftar Pesanan</h3>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Pelanggan</th>
+                                <th>Barang</th>
+                                <th>Jumlah</th>
+                                <th>Total</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- PELANGGAN -->
+        <section class="page" id="pelanggan">
+            <div class="page-heading">
+                <div>
+                    <h1>Data Pelanggan</h1>
+                    <p>Daftar mahasiswa yang pernah melakukan pemesanan.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Daftar Pelanggan</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Nama Pelanggan</th>
+                                <th>Jumlah Pesanan</th>
+                                <th>Total Pembelian</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customerTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- LAPORAN -->
+        <section class="page" id="laporan">
+            <div class="page-heading">
+                <div>
+                    <h1>Laporan & Pembukuan</h1>
+                    <p>Ringkasan hasil transaksi koperasi.</p>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div>
+                        <p>Total Transaksi</p>
+                        <h2 id="reportOrders">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div>
+                        <p>Total Barang Terjual</p>
+                        <h2 id="reportItems">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div>
+                        <p>Total Pendapatan</p>
+                        <h2 id="reportRevenue">Rp0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Rekap Penjualan</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama Barang</th>
+                                <th>Jumlah Terjual</th>
+                                <th>Total Penjualan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- PENGATURAN -->
+        <section class="page" id="pengaturan">
+            <div class="page-heading">
+                <div>
+                    <h1>Pengaturan</h1>
+                    <p>Informasi aplikasi KoperasiKu.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Informasi Aplikasi</h3>
+                <p class="setting-text">Nama Aplikasi: KoperasiKu</p>
+                <p class="setting-text">Jenis: Sistem Pemesanan Alat Tulis</p>
+                <p class="setting-text">Versi: 1.0</p>
+                <p class="setting-text">Pengembang: Kelompok Proyek PTI</p>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- MODAL TAMBAH / EDIT PRODUK -->
+<div class="modal" id="productModal">
+    <div class="modal-box">
+        <h2 id="modalTitle">Tambah Produk</h2>
+
+        <form id="productForm">
+            <label>Kode Produk</label>
+            <input id="inputCode" required placeholder="Contoh AT04">
+
+            <label>Nama Produk</label>
+            <input id="inputName" required placeholder="Nama barang">
+
+            <label>Harga Produk</label>
+            <input id="inputPrice" type="number" min="1" required>
+
+            <label>Stok Produk</label>
+            <input id="inputStock" type="number" min="0" required>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn"
+                    onclick="closeProductForm()">Batal</button>
+                <button type="submit" class="primary-btn">Simpan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
